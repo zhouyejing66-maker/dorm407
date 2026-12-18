@@ -1,0 +1,115 @@
+407 · 女寝  /  第一夜 · 替我答个到
+
+公开网页保留原始素材来源记录。文件名加上内容摘要，cotton_jersey 的 diff 和 nor_gl 两个发布副本移除了含路径的元数据，图像数据未重新编码。
+
+THREE-LICENSE.txt
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================================================================
+
+assets/models/CREDITS.md
+
+# 407 人物来源
+
+四名室友使用 [VALID Avatar Library](https://github.com/google/valid-avatar-library) 的便装角色，作者 Tiffany Do，使用 [c-frame 提供的 GLB](https://github.com/c-frame/valid-avatars-glb/tree/c539a28) 版本。原始资产为 MIT 许可，版权及许可见 LICENSE-VALID.txt。模型的表情、动作、位置、手持物和身高由游戏代码控制。模型并非按剧情人物定制。
+
+| 文件 | 角色 | 原始资产 |
+|---|---|---|
+| qiao.glb | 董思乔 | [Asian_F_2_Casual](https://github.com/c-frame/valid-avatars-glb/blob/c539a28/avatars/Asian/Asian_F_2_Casual.glb) |
+| yi.glb | 彭晓依 | [Asian_F_3_Casual](https://github.com/c-frame/valid-avatars-glb/blob/c539a28/avatars/Asian/Asian_F_3_Casual.glb) |
+| cheng.glb | 方乐橙 | [Asian_F_1_Casual](https://github.com/c-frame/valid-avatars-glb/blob/c539a28/avatars/Asian/Asian_F_1_Casual.glb) |
+| yin.glb | 罗佳音 | [Hispanic_F_1_Casual](https://github.com/c-frame/valid-avatars-glb/blob/c539a28/avatars/Hispanic/Hispanic_F_1_Casual.glb) |
+| xiaoman.glb | 沈小满 | [Mint · Chinese Woman in Casual Clothes](https://mint.gg/free-3d-models/chinese-woman-in-casual-clothes) |
+| red.glb | 查寝人 | [Mint · Ghost Woman in White Dress](https://mint.gg/free-3d-models/ghost-woman-in-white-dress) |
+
+两名剧情角色采用 Mint 公开的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 静态网格，运行时调整颜色和动作。解码器来自 Three.js 随附的 meshoptimizer，见 LICENSE-meshoptimizer.txt。Three.js、GLTFLoader 与 SkeletonUtils 的 MIT 声明随打包文件保留。
+
+================================================================
+
+assets/models/LICENSE-VALID.txt
+
+MIT License
+
+Copyright (c) 2022 Tiffany Do
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================
+
+assets/models/LICENSE-meshoptimizer.txt
+
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================
+
+assets/textures/CREDITS.md
+
+# 寝室表面材质
+
+以下文件来自 [Poly Haven](https://polyhaven.com/license)。该站美术资源采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 授权，允许在游戏及其离线包中分发。
+
+| 文件名前缀及来源 | 作者 | 房间用途 |
+| --- | --- | --- |
+| [interior_tiles](https://polyhaven.com/a/interior_tiles) | Charlotte Baglioni | 瓷砖地面 |
+| [oak_veneer_01](https://polyhaven.com/a/oak_veneer_01) | Jenelle van Heerden | 桌板、椅背、柜门、搁板 |
+| [cotton_jersey](https://polyhaven.com/a/cotton_jersey) | colormass 摄影，Rico Cilliers 处理 | 窗帘、床帘、被褥、毛巾 |
+| [plastered_wall_04](https://polyhaven.com/a/plastered_wall_04) | Rob Tuytel | 灰泥墙、天花板 |
+
+每套采用官方 1K JPEG 原件，已按下载清单核对全部 12 个文件的 MD5。文件后缀 `_diff_1k.jpg` 对应 sRGB 漫反射，`_nor_gl_1k.jpg` 对应 OpenGL 法线，`_arm_1k.jpg` 的红、绿、蓝通道依次为环境光遮蔽、粗糙度与金属度。本场景使用红、绿通道，金属度按物体设置。色调和图案在游戏中叠加，原图未经修改。
