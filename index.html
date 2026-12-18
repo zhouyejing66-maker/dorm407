@@ -564,7 +564,7 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
   <button id="arrivalRetry" hidden>重新载入</button>
   <noscript>请启用 JavaScript 后用系统浏览器打开。</noscript></div>
 </section>
-<script>window.arrival407=(function arrival407(sizes) {
+<script>window.arrival407=(function arrival407(sizes, phone) {
   var byId = function(id) {return document.getElementById(id)};
   var panel = byId('arrival'), label = byId('error'), detail = byId('arrivalDetail');
   var retry = byId('arrivalRetry'), bar = byId('arrivalBar'), count = byId('arrivalCount');
@@ -618,12 +618,18 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
       return;
     }
     clearTimeout(timer);
+    if (mobile) {
+      sizes = phone.sizes;
+      window.DORM_ASSETS = phone.paths;
+    }
+    var cache, hits = 0;
     var files = Object.keys(sizes), total = 0, finished = 0, active = 0, failed = [];
     var queue = files.map(function(key) {
       total += sizes[key];
       return {key:key, loaded:0, attempts:0};
     });
     var jobs = queue.slice();
+    var hint = (mobile ? '手机首次下载约 ' : '首次进入需下载约 ') + (total / 1000000).toFixed(1) + ' MB。';
     bar.max = total;
     retry.hidden = false;
     retry.textContent = '重试未完成的文件';
@@ -638,7 +644,7 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
       count.textContent = Math.floor(100 * bytes / total) + '%';
       label.textContent = '正在下载人物和寝室　' + finished + ' / ' + files.length;
       detail.textContent = failed.length ? failed.length + ' 个文件下载失败，已下载的文件会保留。' :
-        '首次进入需下载约 ' + Math.ceil(total / 1000000) + ' MB，建议使用稳定的网络。';
+        hits ? '已从本机读取 ' + hits + ' 个文件。' : hint;
       retry.hidden = !failed.length;
       clearTimeout(timer);
       if (!failed.length) timer = setTimeout(function() {
@@ -655,10 +661,40 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
       resetTimer();
       begin();
     }
+    // Cache only verified mobile blobs by their content-hashed URL. Private
+    // browsers and quota failures fall back to downloading without storage.
+    function optional(promise) {
+      return new Promise(function(resolve) {
+        var timeout = setTimeout(function() {resolve(null)}, 1200);
+        function end(value) {clearTimeout(timeout);resolve(value)}
+        promise.then(end, function() {end(null)});
+      });
+    }
+    function accepted(job, data) {
+      active--;
+      var blob = URL.createObjectURL(data);
+      urls.push(blob);
+      window.DORM_ASSETS[job.key] = blob;
+      job.loaded = sizes[job.key];
+      finished++;
+      update();
+      pump();
+    }
     function request(job) {
-      var xhr = new XMLHttpRequest(), key = job.key, idle;
-      var url = window.DORM_ASSETS[key];
+      var url = window.DORM_ASSETS[job.key];
       active++;
+      if (cache && !job.retry) {
+        optional(cache.match(url).then(function(response) {return response && response.blob()})).then(function(data) {
+          if (stopped) return;
+          if (data && data.size === sizes[job.key]) {
+            hits++;
+            accepted(job, data);
+          } else download(job, url);
+        });
+      } else download(job, url);
+    }
+    function download(job, url) {
+      var xhr = new XMLHttpRequest(), key = job.key, idle;
       job.attempts++;
       function watchdog() {
         // A long transfer is fine as long as it keeps receiving bytes.
@@ -675,20 +711,17 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
       };
       xhr.onloadend = function() {
         clearTimeout(idle);
-        active--;
         if (stopped) return;
         if (xhr.status === 200 && xhr.response && xhr.response.size === sizes[key]) {
-          var blob = URL.createObjectURL(xhr.response);
-          urls.push(blob);
-          window.DORM_ASSETS[key] = blob;
-          job.loaded = sizes[key];
-          finished++;
-        } else {
-          job.loaded = 0;
-          job.retry = true;
-          if (job.attempts < 2) queue.push(job);
-          else failed.push(job);
+          if (cache) cache.put(url, new Response(xhr.response)).catch(function() {});
+          accepted(job, xhr.response);
+          return;
         }
+        active--;
+        job.loaded = 0;
+        job.retry = true;
+        if (job.attempts < 2) queue.push(job);
+        else failed.push(job);
         update();
         pump();
       };
@@ -696,10 +729,16 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
       xhr.send();
     }
     update();
+    try {
+      if (mobile && window.caches && window.Response) {
+        optional(window.caches.open('dorm407-mobile-v1')).then(function(store) {cache = store; pump()});
+        return;
+      }
+    } catch (_) {}
     pump();
   }
   return {start:start, fail:fail, done:function() {release(); panel.hidden = true}};
-})({"assets/models/cheng.glb":1751532,"assets/models/qiao.glb":2474804,"assets/models/red.glb":1538076,"assets/models/xiaoman.glb":2011964,"assets/models/yi.glb":2259252,"assets/models/yin.glb":1828784,"assets/textures/cotton_jersey_arm_1k.jpg":976674,"assets/textures/cotton_jersey_diff_1k.jpg":580023,"assets/textures/cotton_jersey_nor_gl_1k.jpg":677423,"assets/textures/interior_tiles_arm_1k.jpg":564996,"assets/textures/interior_tiles_diff_1k.jpg":694562,"assets/textures/interior_tiles_nor_gl_1k.jpg":414639,"assets/textures/oak_veneer_01_arm_1k.jpg":982665,"assets/textures/oak_veneer_01_diff_1k.jpg":641756,"assets/textures/oak_veneer_01_nor_gl_1k.jpg":484844,"assets/textures/plastered_wall_04_arm_1k.jpg":212525,"assets/textures/plastered_wall_04_diff_1k.jpg":299230,"assets/textures/plastered_wall_04_nor_gl_1k.jpg":427268});</script>
+})({"assets/models/cheng.glb":1751532,"assets/models/qiao.glb":2474804,"assets/models/red.glb":1538076,"assets/models/xiaoman.glb":2011964,"assets/models/yi.glb":2259252,"assets/models/yin.glb":1828784,"assets/textures/cotton_jersey_arm_1k.jpg":976674,"assets/textures/cotton_jersey_diff_1k.jpg":580023,"assets/textures/cotton_jersey_nor_gl_1k.jpg":677423,"assets/textures/interior_tiles_arm_1k.jpg":564996,"assets/textures/interior_tiles_diff_1k.jpg":694562,"assets/textures/interior_tiles_nor_gl_1k.jpg":414639,"assets/textures/oak_veneer_01_arm_1k.jpg":982665,"assets/textures/oak_veneer_01_diff_1k.jpg":641756,"assets/textures/oak_veneer_01_nor_gl_1k.jpg":484844,"assets/textures/plastered_wall_04_arm_1k.jpg":212525,"assets/textures/plastered_wall_04_diff_1k.jpg":299230,"assets/textures/plastered_wall_04_nor_gl_1k.jpg":427268},{"paths":{"assets/models/cheng.glb":"./m-cheng-5cec63bf6faf.glb","assets/models/qiao.glb":"./m-qiao-f5b72aee1d63.glb","assets/models/red.glb":"./m-red-6cc2a1f5d7e2.glb","assets/models/xiaoman.glb":"./m-xiaoman-2d22588cd2d5.glb","assets/models/yi.glb":"./m-yi-9e3a7becfacc.glb","assets/models/yin.glb":"./m-yin-2e47ec000130.glb","assets/textures/cotton_jersey_arm_1k.jpg":"./m-cotton_jersey_arm_1k-42adddf5502f.webp","assets/textures/cotton_jersey_diff_1k.jpg":"./m-cotton_jersey_diff_1k-d6f77ade0343.webp","assets/textures/cotton_jersey_nor_gl_1k.jpg":"./m-cotton_jersey_nor_gl_1k-cfc74b0ee357.webp","assets/textures/interior_tiles_arm_1k.jpg":"./m-interior_tiles_arm_1k-36cda9b8956d.webp","assets/textures/interior_tiles_diff_1k.jpg":"./m-interior_tiles_diff_1k-b5e92c5b4d05.webp","assets/textures/interior_tiles_nor_gl_1k.jpg":"./m-interior_tiles_nor_gl_1k-b67f173ad4f3.webp","assets/textures/oak_veneer_01_arm_1k.jpg":"./m-oak_veneer_01_arm_1k-25a6aaac4ef6.webp","assets/textures/oak_veneer_01_diff_1k.jpg":"./m-oak_veneer_01_diff_1k-576832a40cd4.webp","assets/textures/oak_veneer_01_nor_gl_1k.jpg":"./m-oak_veneer_01_nor_gl_1k-5ee887265b79.webp","assets/textures/plastered_wall_04_arm_1k.jpg":"./m-plastered_wall_04_arm_1k-a588c7f34348.webp","assets/textures/plastered_wall_04_diff_1k.jpg":"./m-plastered_wall_04_diff_1k-0eae199fbc65.webp","assets/textures/plastered_wall_04_nor_gl_1k.jpg":"./m-plastered_wall_04_nor_gl_1k-5ac484e28ec3.webp"},"sizes":{"assets/models/cheng.glb":775904,"assets/models/qiao.glb":1033336,"assets/models/red.glb":503584,"assets/models/xiaoman.glb":488200,"assets/models/yi.glb":942692,"assets/models/yin.glb":807764,"assets/textures/cotton_jersey_arm_1k.jpg":1280,"assets/textures/cotton_jersey_diff_1k.jpg":8910,"assets/textures/cotton_jersey_nor_gl_1k.jpg":1500,"assets/textures/interior_tiles_arm_1k.jpg":4358,"assets/textures/interior_tiles_diff_1k.jpg":32318,"assets/textures/interior_tiles_nor_gl_1k.jpg":5120,"assets/textures/oak_veneer_01_arm_1k.jpg":13040,"assets/textures/oak_veneer_01_diff_1k.jpg":31750,"assets/textures/oak_veneer_01_nor_gl_1k.jpg":1550,"assets/textures/plastered_wall_04_arm_1k.jpg":1048,"assets/textures/plastered_wall_04_diff_1k.jpg":3818,"assets/textures/plastered_wall_04_nor_gl_1k.jpg":1766}});</script>
 <script>
 /*!
 The MIT License
