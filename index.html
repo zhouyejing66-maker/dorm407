@@ -396,6 +396,109 @@ input[type=range]{width:100%;accent-color:#d4ad71;cursor:ew-resize;margin:1em 0}
 #recorder407{position:absolute;inset:0;pointer-events:none}
 @media(max-width:840px){#layer.device407{align-items:end}.device407 .box{width:90vw;padding:1em;max-height:58vh}.chapter{gap:.7em}}
 
+/* Touch HUD. Leave the room clear between the two thumbs. */
+.mobile407{--edge:max(16px,3.5vw,env(safe-area-inset-left),env(safe-area-inset-right));--foot:max(12px,3.8vh,env(safe-area-inset-bottom));overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mobile407 :is(#layer,#layer.st-dialog,#cover,#error){backdrop-filter:none}
+.mobile407 :is(#grain,#dust,#hint,kbd){display:none}
+.mobile407 :is(#hud,#utilities,#title){touch-action:none}
+.mobile407 :is(.box,.sheet,.phone,.result,.talk){max-height:92dvh;overscroll-behavior:contain}
+.mobile407 .touch-help .option{display:grid;grid-template-columns:6.4em 1fr;gap:.65em}
+.mobile407 .touch-help b{font-weight:500;color:var(--pale)}
+.mobile407 #layer.camera .camctl{width:min(92vw,26rem)}
+.mobile407 #layer.camera button{white-space:nowrap}
+.mobile407 .framing{font-size:clamp(10px,2.75vw,13px);white-space:nowrap;letter-spacing:.04em}
+.mobile407 .close{min-width:42px;min-height:42px}
+.mobile407 #hud{--bar:46px}
+.mobile407 .chapter b{white-space:nowrap}
+.mobile407 .chapter:after{min-width:0;flex:1}
+.mobile407 .chapter small{font-size:.68em}
+.mobile407 #goal{left:var(--edge);top:max(12px,3vh);max-width:39vw;padding:.3rem .85rem .38rem;line-height:1.35}
+.mobile407 #goal strong{font-size:1.08rem;margin:.25em 0}
+.mobile407 #goal small{display:block;font-size:.84rem;color:#f4f0e7}
+.mobile407 #goal label{font-size:.72rem}
+.mobile407 #pocket{top:max(12px,3vh);right:var(--edge);gap:.45em;flex-direction:row}
+.mobile407 #pocket button,.mobile407 #utilities button{height:42px;min-width:42px}
+.mobile407 #pocket span{font-size:.88rem}
+.mobile407 #guide{width:max-content;max-width:40vw;top:6vh}
+.mobile407 #guide .distance{color:#e6cf9f;font-size:.86em}
+.mobile407 #roster{bottom:var(--foot);left:50%;transform:translateX(-50%);gap:4px}
+.mobile407 #roster button{height:var(--bar);padding:.2em .48em;gap:.36rem;white-space:nowrap;border-radius:4px 4px 0 0}
+.mobile407 #roster em{font-size:1rem}
+.mobile407 #roster button span{display:grid;font-size:.82rem;line-height:1.4}
+.mobile407 #roster small{font-size:.86em}
+.mobile407 #focus{min-width:0;max-width:57vw;width:max-content;gap:6px;bottom:calc(var(--foot) + 58px)}
+.mobile407 #focus button,.mobile407 #guide button{padding:.5em .94em;min-height:44px;min-width:52px;border-radius:4px}
+.mobile407 #focus button:active,.mobile407 #focus button.pressed{background:#56382bde;border-color:#e7bc80}
+.mobile407 #hud:has(#move407:not([hidden])) #focus{right:var(--edge);bottom:calc(var(--foot) + 48px);left:auto;transform:none}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) #focus{bottom:calc(var(--foot) + 6px)}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) .meter407{bottom:calc(var(--foot) + 60px);width:36vw}
+.mobile407 #hud[data-stage="paper"] .meter407{bottom:calc(var(--foot) + 51px);width:34vw}
+.mobile407 #hud[data-stage="chase"] #focus{left:var(--edge);right:var(--edge);width:auto;max-width:none;transform:none;bottom:calc(var(--foot) + 8px);justify-content:flex-start;gap:10px}
+.mobile407 #hud[data-stage="chase"] button[data-hold]{order:2;margin-left:auto}
+.mobile407 #hud[data-stage="chase"] #focus button{min-height:54px;min-width:clamp(62px,11vw,94px)}
+.mobile407 #hud[data-stage="chase"] .meter407{bottom:calc(var(--foot) + 72px)}
+.mobile407 .compass407,.mobile407 .strip.aside{right:var(--edge);top:calc(max(12px,3vh) + 50px)}
+.mobile407 .compass407{gap:.78em .12em;font-size:.85em}
+.mobile407 .strip.aside{width:clamp(104px,17vw,184px)}
+.mobile407 #toast{top:26%;font-size:.9rem;max-width:78vw;width:max-content}
+.mobile407 .echo407{max-width:82vw;width:max-content}
+.mobile407 .glare407{white-space:nowrap;bottom:37vh}
+.mobile407 #move407{pointer-events:auto;touch-action:none;position:absolute;bottom:calc(var(--foot) + 6px);left:var(--edge);width:clamp(100px,27vmin,136px);aspect-ratio:1;border:1px solid #e6cfab80;border-radius:50%;background:radial-gradient(circle,#101b24ae 0 48%,#0b141da6 49% 68%,#ffe9c41c 69%);box-shadow:inset 0 0 16px #04070c80,0 3px 14px #0004;color:#ffe9c7;display:grid;place-items:center}
+#move407>*{pointer-events:none;position:absolute}
+#move407::before{content:"";position:absolute;inset:5px;border-radius:50%;background:repeating-conic-gradient(from -2deg,#e0c093 0 4deg,transparent 4deg 90deg);mask-image:radial-gradient(circle,transparent 58%,black 59%);opacity:.88}
+#move407 i{width:43%;aspect-ratio:1;border-radius:50%;border:1px solid #e1c8a69c;background:linear-gradient(145deg,#766d5d89,#292827b0);box-shadow:0 2px 6px #04060770}
+#move407 span{font-size:.8rem;text-shadow:0 1px 3px #000}
+#move407.held span{display:none}
+#move407.held i{border-color:#f0d0a4;background:#ba9867a6}
+@media(max-height:560px){
+.mobile407 .intro{width:min(40vw,67vh);top:45%}
+.mobile407 .chapter{font-size:clamp(13px,3.8vh,17px);gap:.85em}
+.mobile407 #choices button{min-height:35px;font-size:16px;padding-block:.37em}
+.mobile407 footer{font-size:.76rem}
+.mobile407 #guide{top:24vh}
+.mobile407 .talk{padding:1.1rem 1.55rem;margin-bottom:var(--foot);min-height:0}
+.mobile407 .talk p{font-size:1.08em}
+.mobile407 .talk small{margin-top:.35em}
+.mobile407 .phone{padding:.6rem 1.1rem}
+.mobile407 .phone h1{margin:.65em 0 .28em}
+.mobile407 .bubble{padding:.44rem .75rem}
+.mobile407 .camctl{bottom:var(--foot)}
+.mobile407 .camctl button{min-height:40px}
+.mobile407 .device407 .box{max-height:72dvh}
+.mobile407 #hud[data-stage="paper"] #focus{left:47%}
+.mobile407 #goal{max-width:52vw}
+}
+@media(max-width:740px){
+.mobile407 #roster em{display:none}
+.mobile407 #roster button{min-width:53px;justify-content:center}
+.mobile407 #guide{top:26vh;max-width:63vw}
+.mobile407 #goal{max-width:45vw}
+.mobile407 .compass407{width:8em}
+}
+@media(max-width:560px){
+.mobile407 #hud{--bar:44px}
+.mobile407 #goal{top:max(16px,env(safe-area-inset-top));max-width:58vw}
+.mobile407 #pocket{top:max(16px,env(safe-area-inset-top));flex-direction:column;align-items:flex-end}
+.mobile407 .compass407,.mobile407 .strip.aside{top:calc(max(16px,env(safe-area-inset-top)) + 184px)}
+.mobile407 #guide{top:24vh}
+.mobile407 #roster{gap:6px}
+.mobile407 #roster button{width:min(19.5vw,74px)}
+.mobile407 #move407{bottom:calc(var(--foot) + 60px)}
+.mobile407 #hud:has(#move407:not([hidden])) #focus{bottom:calc(var(--foot) + 80px);max-width:52vw}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) #move407{bottom:calc(var(--foot) + 6px)}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) #focus{bottom:calc(var(--foot) + 25px);max-width:54vw}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) .tag407{width:100%}
+.mobile407 #hud:is([data-stage="seal"],[data-stage="rescue"]) .meter407{bottom:calc(var(--foot) + 127px);width:64vw}
+.mobile407 #hud[data-stage="paper"] #focus{max-width:92vw}
+.mobile407 #focus button{padding:.46em .78em}
+.mobile407 #toast{top:37%}
+.mobile407 .camctl{width:92vw}
+.mobile407 .camctl .row{flex-wrap:nowrap}
+.mobile407 .camctl button{white-space:nowrap;min-height:44px}
+.mobile407 .chapter{font-size:1.17rem}
+.mobile407 .rubric>div{padding:.4rem .12rem}
+}
+
 
 </style>
 <meta name="description" content="《407·女寝》第一夜《替我答个到》重剪版。单人 3D 寝室恐怖解谜，建议使用电脑、键鼠和耳机。含突然惊吓，可在设置中降低强度。">
@@ -4393,7 +4496,7 @@ window.DORM_ASSETS={"assets/models/cheng.glb":"./cheng-30f9ed4545f5.glb","assets
 </script>
 <script>
 // All room dimensions are in metres. +x east, +z south. CC0 scans in assets/textures.
-window.makeRoom = function makeRoom(T, scene) {
+window.makeRoom = function makeRoom(T, scene, mobile=false) {
   const PI = Math.PI, H = PI / 2, TAU = 2 * PI, {sin,cos} = Math
   let seed = 40701
   function rand(a = 0, b = 1) {
@@ -4419,7 +4522,7 @@ window.makeRoom = function makeRoom(T, scene) {
       const t=loader.load(window.DORM_ASSETS?.[file]||file,()=>done(true),undefined,()=>{
         console.error('407 texture missing:',file); done(false)
       })
-      t.name=file; t.anisotropy=8
+      t.name=file; t.anisotropy=mobile?2:8
       if(kind==='diff') t.colorSpace=T.SRGBColorSpace
       t.wrapS=t.wrapT=T.RepeatWrapping
       return t
@@ -4525,11 +4628,15 @@ window.makeRoom = function makeRoom(T, scene) {
   }
   const panel = (m,x,y,z,w,h,ay=0,ax=0,az=0) => mesh(fixed,plane,m,x,y,z,w,h,1,ax,ay,az)
   const ball = new T.SphereGeometry(1,14,10)
-  const oval = (m,x,y,z,w,h,d,ax,ay,az) => mesh(fixed,ball,m,x,y,z,w,h,d,ax,ay,az)
-  const cyl = (m,x,y,z,r,h,top=r,ax=0,az=0,g=fixed) => mesh(g,new T.CylinderGeometry(top,r,h,16),m,x,y,z,1,1,1,ax,0,az)
+  // Simplify the repeated pins, rivets and foliage, not the close-up props.
+  const detail = mobile?new T.SphereGeometry(1,8,6):ball
+  const oval = (m,x,y,z,w,h,d,ax,ay,az) => mesh(fixed,detail,m,x,y,z,w,h,d,ax,ay,az)
+  const cyl = (m,x,y,z,r,h,top=r,ax=0,az=0,g=fixed) => mesh(g,new T.CylinderGeometry(top,r,h,mobile&&r<.05?9:16),m,x,y,z,1,1,1,ax,0,az)
   function cord(m,r,points,g=fixed) {
     const path = new T.CatmullRomCurve3(points.map(p=>vec(...p)))
-    return mesh(g,new T.TubeGeometry(path,Math.max(8,points.length*3),r,6,false),m)
+    const fine=mobile&&g===fixed&&r<.01
+    const segments=fine?Math.max(6,points.length*2):Math.max(8,points.length*3)
+    return mesh(g,new T.TubeGeometry(path,segments,r,fine?4:6,false),m)
   }
   function drawing(w,h,paint) {
     const c = document.createElement('canvas')
@@ -4537,7 +4644,7 @@ window.makeRoom = function makeRoom(T, scene) {
     const ctx=c.getContext('2d')
     paint(ctx,w,h)
     const t=new T.CanvasTexture(c)
-    t.anisotropy=4;t.colorSpace=T.SRGBColorSpace
+    t.anisotropy=mobile?2:4;t.colorSpace=T.SRGBColorSpace
     return t
   }
   function grain(c,w,h,intensity) {
@@ -4602,7 +4709,7 @@ window.makeRoom = function makeRoom(T, scene) {
   }),2,1,new T.Color(3.4,3.56,3.74),.93)
   // Rotate the scan's diagonal grout into the room's 40 cm square tile grid.
   const tile = pbr(ceramic,'#adccdf',1.5,.63,{vertexColors:true})
-  const floor=new T.PlaneGeometry(5.6,7.2,56,72)
+  const floor=new T.PlaneGeometry(5.6,7.2,mobile?28:56,mobile?36:72)
   const floorColors=[]
   for(let i=0;i<floor.attributes.uv.count;i++) {
     const x=floor.attributes.position.getX(i),y=floor.attributes.position.getY(i)
@@ -4838,7 +4945,7 @@ window.makeRoom = function makeRoom(T, scene) {
   const mattress=padded('#c5bfaf')
   mattress.userData.board=true
   function bedding(material,x,z,width,length,id,pillow=false){
-    const geo=new T.PlaneGeometry(width,length,26,pillow?17:38)
+    const geo=new T.PlaneGeometry(width,length,mobile?16:26,pillow?(mobile?11:17):(mobile?24:38))
     const {position:p,uv}=geo.attributes
     function surface(u,v) {
       const tx=u*2-1,tz=v*2-1
@@ -4900,7 +5007,7 @@ window.makeRoom = function makeRoom(T, scene) {
     for(let i=0;i<6;i++) box(metal,1.755*s,1.958,z-1.02+i*.326,.016,.268,.016)
     for(let j=0;j<14;j++) {
       const x=1.787*s,Z=z-1+j*.144
-      mesh(fixed,new T.TorusGeometry(.036,.005,6,9),ivory,x,2.775,Z,1,1,1)
+      mesh(fixed,new T.TorusGeometry(.036,.005,mobile?4:6,9),ivory,x,2.775,Z,1,1,1)
     }
     const openness=[.28,.44,.065,.54][id-1]
     const halves=[]
@@ -5005,7 +5112,10 @@ window.makeRoom = function makeRoom(T, scene) {
     cyl(bulb,2.27*s,1.08,z-.476,.109,.012)
     const point=new T.PointLight(0xffaf5c,.68,2.6,1.7)
     point.position.set(2.133*s,1.019,z-.467);scene.add(point)
-    lights.push({point,bulb,halo:halo(2.09*s,1.032,z-.467,1.56,'#ffaf5f',.33)})
+    const pool=mobile?mesh(scene,plane,flat('#ffae59',glowMap,{
+      transparent:true,depthWrite:false,blending:T.AdditiveBlending
+    }),2.34*s,.766,z-.437,.76,1.09,1,-H):null
+    lights.push({point,bulb,pool,halo:halo(2.09*s,1.032,z-.467,1.56,'#ffaf5f',.33)})
     cord('#ae9981',.006,[[2.32*s,1.47,z-.46],[2.07*s,1.41,z-.161],[1.713*s,1.658,z+.368]])
     const pull=group(scene,1.706*s,1.658,z+.368)
     strings.push(pull)
@@ -5149,16 +5259,34 @@ window.makeRoom = function makeRoom(T, scene) {
   const across=vec(-normal.z,0,normal.x), center=vec(2.076,1.43,3.203)
   box(wood,2.105,1.43,3.25,.931,1.578,.105,0,mirrorYaw)
   for(const y of [.573,2.287]) box(wood,2.1,y,3.25,1.028,.134,.48,0,mirrorYaw)
-  const target=new T.WebGLRenderTarget(224,384)
+  const target=mobile?new T.WebGLRenderTarget(126,216):new T.WebGLRenderTarget(224,384)
   target.texture.repeat.x=-1;target.texture.offset.x=1
   const glass=mesh(scene,plane,flat('#c1d4db',target.texture),center.x,center.y,center.z,.822,1.47,1,0,mirrorYaw)
   const virtual=new T.PerspectiveCamera(),delta=vec(0,0,0),look=vec(0,0,0)
   let echo, echoWanted=false, mirrorTime=0
+  // Three's sphere test also admits glass behind the edge of a wide screen.
+  // Check the actual rectangle in its own local coordinates, before rendering
+  // any actors. Moving to a new viewpoint or changing the echo bypasses the cap.
+  const clip=new T.Matrix4(),frustum=new T.Frustum(),lastEye=vec(0,0,0)
+  const glassRect=new T.Box3(vec(-.5,-.5,0),vec(.5,.5,0))
+  let lastMirror=-Infinity,lastEcho=false
   glass.onBeforeRender=(renderer,world,camera)=>{
     if(camera===virtual) return
     delta.subVectors(camera.position,center)
     const distance=delta.dot(normal), x=delta.dot(across), y=delta.y
     if(distance<.08) return
+    if(mobile){
+      clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(glass.matrixWorld)
+      if(!frustum.setFromProjectionMatrix(clip).intersectsBox(glassRect)){
+        lastMirror=-Infinity
+        return
+      }
+      const elapsed=mirrorTime-lastMirror
+      if(elapsed>=0&&elapsed<(echoWanted?1/15:1/10)&&lastEcho===echoWanted&&lastEye.distanceToSquared(camera.position)<.25)return
+      lastMirror=mirrorTime
+      lastEcho=echoWanted
+      lastEye.copy(camera.position)
+    }
     virtual.position.copy(camera.position).addScaledVector(normal,-2*distance)
     virtual.lookAt(look.copy(virtual.position).add(normal))
     virtual.projectionMatrix.makePerspective(-.411-x,.411-x,.735-y,-.735-y,distance,22)
@@ -5589,6 +5717,9 @@ window.makeRoom = function makeRoom(T, scene) {
     cabinet.position.x=-2.15-.47*moved
     chain.rotation.z=locked?0:H
     chain.visible=danger<.03
+    // The chase starts against the south door, looking away from it. Its
+    // swinging leaf would otherwise sit between the lens and both runners.
+    door.visible=!recut?.chase
     door.rotation.y=.37*danger
     opening.color.setRGB(.009+danger*.78,.005,.003)
     jambGlow.opacity=danger*.64
@@ -5618,6 +5749,18 @@ window.makeRoom = function makeRoom(T, scene) {
       strings[i].scale.y=hot?1.17:1
     }
     recutProps(recut,time,light)
+    if(mobile){
+      // Keep two real desk lights across all stages to avoid recompiling
+      // shaders as lamps switch. Prioritise the lit bed and the tape player.
+      for(let i=0;i<4;i++){
+        const {point,pool,halo}=lights[i],other=lights[i^1].point
+        point.visible=point.intensity>other.intensity||
+          (point.intensity===other.intensity&&(i===1||i===2))
+        pool.visible=!point.visible&&point.intensity>0
+        pool.material.opacity=Math.min(1,point.intensity)
+        halo.visible=halo.opacity>0
+      }
+    }
   }
   update({light:'menu'})
   return {update,strings,ready:Promise.all(pending).then(done=>done.every(Boolean))}
@@ -7374,15 +7517,20 @@ function boot407(){
     }
   }
   const canvas=$('scene');
+  const mobile=!!(navigator.userAgentData?.mobile ||
+    (navigator.maxTouchPoints>0 && (matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|iPod/.test(navigator.userAgent))));
+  document.body.classList.toggle('mobile407',mobile);
+  if(!document.fullscreenEnabled)$('utilities').querySelector('[data-act="fullscreen"]').hidden=true;
   let renderer;
   try{
-    renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+    renderer=new T.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'high-performance'});
   }catch{
     $('error').textContent='无法启动 WebGL 2。请打开 Chrome 或 Edge 的图形加速，重启浏览器后再试。';visible('error',true);return;
   }
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(60,1,.033,40);
-  const room=window.makeRoom(T,scene);
+  const room=window.makeRoom(T,scene,mobile);
   const portraitLight=new T.DirectionalLight(0xffe5d5,0);
   portraitLight.position.set(-2,2.7,3.35);
   scene.add(portraitLight);
@@ -7393,10 +7541,28 @@ function boot407(){
   for(let i=1;i<=6;i++){actors.push(window.makeActor(T,i));scene.add(actors[i].root)}
   const target=new T.Vector3(),eye=new T.Vector3(),right=new T.Vector3(),v=new T.Vector3();
   const down=new T.Vector3(0,-1,0);
+  // Only the 3D canvas scales. The notebook, subtitles and controls stay sharp.
+  let mobileTier=1,paceStart=0,frameCount=0,stableWindows=0,dirtyFrame=true;
   function resize(){
-    renderer.setPixelRatio(Math.min(Math.max(1.25,window.devicePixelRatio),1.7,2560/innerWidth));
-    renderer.setSize(innerWidth,innerHeight,false);
+    if(!innerWidth||!innerHeight)return;
+    const ratio=mobile?Math.min(window.devicePixelRatio,[.88,1.18,1.42][mobileTier],
+      Math.sqrt([350000,570000,860000][mobileTier]/(innerWidth*innerHeight))):
+      Math.min(Math.max(1.25,window.devicePixelRatio),1.7,2560/innerWidth);
+    renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio);
+    dirtyFrame=true;paceStart=frameCount=stableWindows=0;
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  }
+  function adaptResolution(now){
+    if(!paceStart){paceStart=now;return}
+    frameCount++;
+    const elapsed=now-paceStart;
+    if(elapsed<1600)return;
+    const ms=elapsed/frameCount;
+    paceStart=now;frameCount=0;
+    // Recover detail much more slowly than we shed it, especially on hot devices.
+    stableWindows=ms<20.5?stableWindows+1:0;
+    if(ms>36&&mobileTier>0){mobileTier--;resize()}
+    else if(stableWindows>=4&&mobileTier<2){mobileTier++;resize()}
   }
   window.addEventListener('resize',resize);resize();
   function prop(sz,color,pos,mat={}){
@@ -7489,6 +7655,16 @@ function boot407(){
   const groupShot=[[0,0],[-.866,-1.01],[-.369,-.87],[.846,-1.156],[.289,-.885],[-.014,-2.52]];
 
   const double=window.makeActor(T,1);scene.add(double.root);
+  // Preserve eyes, hair, expressions and clothing. Teeth alone cost 15,724
+  // triangles per roommate, even when her mouth is a few pixels across.
+  const closeDetails=new Map();
+  if(mobile)for(const actor of [...actors.slice(1,5),double]){
+    const parts=[];
+    actor.root.traverse(o=>{
+      if(o.isMesh&&/^h_(Teeth|[LR]_gland)/.test(o.name))parts.push(o);
+    });
+    closeDetails.set(actor,parts);
+  }
   const rowNorth=n=>n===2||n===3;
   const v1=new T.Vector3(),v2=new T.Vector3(),linked=new T.Vector3();
   function stageFrame(still=''){
@@ -7548,10 +7724,13 @@ function boot407(){
       const boom=zoom?.72:paper?1.38:1.72,lateral=zoom?.28:paper?.41:.59;
       right.set(-dz,0,dx);
       eye.set(a[0]-boom*dx,paper?2.09:1.64+pitch*.86,a[1]-boom*dz).addScaledVector(right,lateral);
-      eye.x=clamp(eye.x,-1.62,1.62);eye.z=clamp(eye.z,-3.42,3.42);
+      eye.x=clamp(eye.x,-1.62,1.62);
+      // The open south door swings into the camera at the start of a rescue.
+      eye.z=clamp(eye.z,-3.42,pressure&&Math.abs(eye.x)<.96?3.08:3.42);
       target.copy(eye).add(v.set(dx,-Math.tan(pitch+(paper?.26:0)),dz).multiplyScalar(3));
       fov=zoom?38:paper?70:65;
     }
+    if(mobile&&photo&&camera.aspect<1)fov=360/Math.PI*Math.atan(Math.tan(Math.PI/9)/camera.aspect);
     camera.position.copy(eye);camera.lookAt(target);
     if(page==='camera'&&!still)camera.rotateZ(roll*Math.PI/180);
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
@@ -7646,16 +7825,22 @@ function boot407(){
       paleHand.rotation.set(-Math.PI/2,0,1.87);
       faceLamp.position.copy(paleHand.position).add(v1.set(-.17,.2,.08));faceLamp.intensity=.082;
     }
+    for(const [actor,parts] of closeDetails){
+      if(!actor.root.visible)continue;
+      const near=!!still||zoom||actor.head.getWorldPosition(v1).distanceToSquared(eye)<1.44;
+      for(const part of parts)part.visible=near;
+    }
     renderer.render(scene,camera);
   }
 
   function getPhoto(id='new'){
     if(album[id])return album[id];
     const oldAspect=camera.aspect,size=renderer.getSize(new T.Vector2()),ratio=renderer.getPixelRatio();
-    renderer.setPixelRatio(1);renderer.setSize(1440,900,false);camera.aspect=1.6;camera.updateProjectionMatrix();
+    renderer.setDrawingBufferSize(mobile?960:1440,mobile?600:900,1);camera.aspect=1.6;camera.updateProjectionMatrix();
     stageFrame(id);
     album[id]=canvas.toDataURL('image/jpeg',.94);
-    renderer.setPixelRatio(ratio);renderer.setSize(size.x,size.y,false);camera.aspect=oldAspect;camera.updateProjectionMatrix();
+    renderer.setDrawingBufferSize(size.x,size.y,ratio);camera.aspect=oldAspect;camera.updateProjectionMatrix();
+    dirtyFrame=true;
     return album[id];
   }
   function picture(id='new',extra=''){
@@ -7666,7 +7851,31 @@ function boot407(){
     if(actionHold)actionHold.el?.style.removeProperty('--filled');
     actionHold=null;tracing=false;
   }
-  function stopWalk(){keys.clear();walk=0;autopath=[];walkingTo=null;drag=null;zoom=false}
+  const pad=document.createElement('div');
+  const stick={id:null,x:0,y:0,amount:0,cx:0,cy:0,r:1};
+  let steeringId=null,penId=null;
+  if(mobile){
+    pad.id='move407';pad.hidden=true;
+    pad.innerHTML='<i></i><span>移动</span>';
+    pad.setAttribute('aria-label','移动摇杆，推到底奔跑');
+    $('hud').append(pad);
+  }
+  function resetStick(){
+    stick.id=null;stick.amount=0;
+    if(mobile){pad.classList.remove('held');pad.firstChild.style.transform=''}
+  }
+  function updateStick(e){
+    const x=(e.clientX-stick.cx)/stick.r,y=(stick.cy-e.clientY)/stick.r;
+    const len=Math.hypot(x,y);
+    stick.x=x;stick.y=y;stick.amount=clamp((len-.14)/.86);
+    const d=stick.r/Math.max(1,len);
+    pad.firstChild.style.transform='translate('+x*d+'px,'+(-y*d)+'px)';
+    if(stick.amount){autopath=[];walkingTo=null}
+  }
+  function stopWalk(){
+    keys.clear();walk=0;autopath=[];walkingTo=null;drag=null;zoom=false;
+    resetStick();steeringId=penId=null;escapeAxis=0;dirtyFrame=true;
+  }
   function view(id,html='',cls=''){
     cancelHold();stopWalk();page=id;timer=0;
     if(id)clearToast();
@@ -7723,6 +7932,17 @@ function boot407(){
     cover('settings',box('407　／　偏好','游戏设置',options.map(([id,name,desc])=>'<div class="option"><div>'+name+'<small>'+desc+'</small></div>'+btn('opt-'+id,prefs[id]?'开启':'关闭',prefs[id]?'primary':'btn')+'</div>').join('')+row(btn('back','返回'))));
   }
   function help(){
+    if(mobile){
+      cover('help',box('407　／　触屏','操作说明',[
+        ['走动','左下摇杆移动，推到底奔跑。拖动画面转身。'],
+        ['调查','点方向标记走近目标，再点操作按钮。点底部人名切换室友。'],
+        ['查寝','看左上提示，选对室友，再点拉灯或按住压绳。'],
+        ['贴符与救人','看右侧床位图，推摇杆走近床帘，点贴符或拉灯。'],
+        ['追逐','右手按住牵手，左手按左、右选路。']
+      ].map(([a,b])=>'<div class="option"><b>'+a+'</b><small>'+b+'</small></div>').join('')+
+        '<p>建议横屏。设置里可把长按改为点按。语音键只播放预录台词。</p>'+row(btn('back','知道了','primary')),'box touch-help'));
+      return;
+    }
     cover('help',box('407　／　键鼠','操作说明',[
       ['W A S D','移动，Shift 跑步，点击方位提示可走近目标'],
       ['鼠标','按左键拖动转身，按右键看近处。方向键也能转镜头'],
@@ -7775,7 +7995,7 @@ function boot407(){
   }
   function cameraPage(){
     camTime=-1;roll=s.roll;
-    view('camera','<div id="frame"><div class="framing">407　　/　　22:51　　　　●　倒计时拍摄</div><strong id="count"></strong></div><div class="camctl">'+row(btn('left','A　向左调','float'),'<b id="horizon"></b>',btn('right','向右调　D','float'),btn('snap',key('E')+' 拍照','float'))+'</div>','camera');
+    view('camera','<div id="frame"><div class="framing">407　　/　　22:51　　　　●　倒计时拍摄</div><strong id="count"></strong></div><div class="camctl">'+row(btn('left',mobile?'向左调':'A　向左调','float'),'<b id="horizon"></b>',btn('right',mobile?'向右调':'向右调　D','float'),btn('snap',key('E')+' 拍照','float'))+'</div>','camera');
     level(0);
   }
   function capture(){
@@ -7821,7 +8041,9 @@ function boot407(){
     view('lure',box('手还在发抖　／　黄符正在脱落','让她去追谁？','<p>方乐橙用指甲抠着你。门后的钥匙响了。<br>「再说一个到，我就放了她。」</p>'+stack(btn('voiceLure','我来答到'),btn('cut','扯断绳子'),btn('remote','打开晓依接好的四路开关')),'box',false),'device407');
   }
   function runBrief(){
-    view('brief',box('北窗　／　不要分开','牵住乐橙','<p>你们会一起向前跑。过中桌前，挑没有绷线的一边。黑色凸纹和红布缝在一起。</p><p>'+key('A')+key('D')+' 左右移步。她握不紧，'+(prefs.toggle?'点一次空格牵住她。':'始终按住空格。')+'</p>'+row(btn('settings','游戏设置'),btn('run','开始护送','primary')),'box',false));
+    const control=mobile?'左手按方向选路，右手'+(prefs.toggle?'点一次牵手。':'按住牵手，别松开。'):
+      key('A')+key('D')+' 左右移步。她握不紧，'+(prefs.toggle?'点一次空格牵住她。':'始终按住空格。');
+    view('brief',box('北窗　／　不要分开','牵住乐橙','<p>你们会一起向前跑。过中桌前，挑没有绷线的一边。黑色凸纹和红布缝在一起。</p><p>'+control+'</p>'+row(btn('settings','游戏设置'),btn('run','开始护送','primary')),'box',false));
   }
   function paperInput(press){
     if(beat<2||arc>0)return;
@@ -8169,7 +8391,7 @@ function boot407(){
     const reverse='<p>旧册 · 校钟 23:17　三号 沈小满「未归」<br>请附上同一分钟打印的维修回单。</p>'+
       '<div class="synchrony"><span>对时记录</span>校钟 23:08　／　打印机 '+clockStamp(8+s.delta)+'</div>'+
       (glued?'<p>回单 '+clockStamp(s.receipts[form.receipt])+'　·　维修灯盒，签收人 沈小满</p><canvas id="sign" width="990" height="125"></canvas>'+
-       (written?handArt('witness-hand')+'<b>一道月牙形烫伤。刚才压着你手背的，也是这只手。</b>':'<small>顺着虚线写，或按住 E 描完。</small>'+row(holdBtn('write','补写证词'))):
+       (written?handArt('witness-hand')+'<b>一道月牙形烫伤。刚才压着你手背的，也是这只手。</b>':'<small>顺着虚线写，或'+(mobile?(prefs.toggle?'点下方按钮':'长按下方按钮'):'按住 E')+'描完。</small>'+row(holdBtn('write','补写证词'))):
         '<div class="receipts">'+s.receipts.map((n,i)=>btn('slip-'+i,'存根 '+two(i+1)+'<br><b>'+clockStamp(n)+'</b>')).join('')+'</div><small>对时之后，没有人调过钟。</small>');
     view('form',box('407　／　23:17　·　'+(back?'背面':'正面'),back?'旧事另记':'女寝夜查登记表',(back?reverse:front)+
       row(btn('flip',back?'翻回正面':'翻到背面'+(written?' · 已补记':'')),back?'':holdBtn('submit','从门缝递表　1.2 秒',number===5?'risk':'primary',number?'':'disabled')),'sheet',false));
@@ -8287,6 +8509,10 @@ function boot407(){
     const p=at();
     let dx=axis('KeyD','KeyA'),f=axis('KeyW','KeyS');
     let speed=(keys.has('ShiftLeft')||keys.has('ShiftRight'))?3.65:1.88;
+    if(stick.amount){
+      dx=stick.x;f=stick.y;
+      speed=stick.amount>.82?3.65:1.88*Math.min(1,stick.amount*1.8);
+    }
     let a=aim+Math.atan2(dx,f),step=speed*dt;
     if(autopath.length){
       const next=autopath[0],distance=dist(p,next);a=away(p,next);step=Math.min(step,distance);
@@ -8431,16 +8657,30 @@ function boot407(){
   document.addEventListener('pointerdown',e=>{
     activateSound();
     if(overlay)return;
+    if(e.target===pad&&!page&&!rootMenu){
+      if(stick.id!==null)return;
+      e.preventDefault();
+      const rect=pad.getBoundingClientRect();
+      stick.cx=rect.left+rect.width/2;stick.cy=rect.top+rect.height/2;stick.r=rect.width*.34;
+      stick.id=e.pointerId;pad.setPointerCapture(e.pointerId);pad.classList.add('held');
+      updateStick(e);return;
+    }
     const hold=e.target.closest('[data-hold]');
-    if(hold&&e.button===0){e.preventDefault();beginHold(hold.dataset.hold,e.pointerId);return}
+    if(hold&&e.button===0){
+      e.preventDefault();
+      if(hold.dataset.hold==='grip'&&grip&&!prefs.toggle)return;
+      hold.setPointerCapture(e.pointerId);beginHold(hold.dataset.hold,e.pointerId);return;
+    }
     const steer=e.target.closest('[data-steer]');
-    if(steer){escapeAxis=Number(steer.dataset.steer);steer.setPointerCapture(e.pointerId);return}
-    if(e.target===canvas&&!page&&!rootMenu){
+    if(steer){steeringId=e.pointerId;escapeAxis=Number(steer.dataset.steer);steer.setPointerCapture(e.pointerId);return}
+    if(e.target===canvas&&!page&&!rootMenu&&!drag&&s.stage!=='chase'){
       if(e.button===2){zoom=true;inspectDouble()}
       drag={id:e.pointerId,kind:'cam',x:e.clientX,y:e.clientY};
+      canvas.setPointerCapture(e.pointerId);
     }
-    if(e.target.id==='sign'&&form.glued&&!form.written){tracing=true;trace(e)}
-    if(drag||tracing)e.target.setPointerCapture(e.pointerId);
+    if(e.target.id==='sign'&&form.glued&&!form.written){
+      tracing=true;penId=e.pointerId;e.target.setPointerCapture(e.pointerId);trace(e);
+    }
   });
   function trace(e){
     const r=$('sign').getBoundingClientRect(),fraction=clamp((e.clientX-r.left)/r.width);
@@ -8449,7 +8689,8 @@ function boot407(){
     }
   }
   document.addEventListener('pointermove',e=>{
-    if(tracing&&$('sign'))trace(e);
+    if(e.pointerId===stick.id){updateStick(e);return}
+    if(tracing&&penId===e.pointerId&&$('sign'))trace(e);
     if(!drag||drag.id!==e.pointerId)return;
     if(drag.kind==='cam'){
       aim+=(e.clientX-drag.x)*.006;pitch=clamp(pitch+(e.clientY-drag.y)*.004,-.62,.7);
@@ -8463,11 +8704,16 @@ function boot407(){
     }
   }
   function pointerUp(e){
-    if(drag?.id===e.pointerId)drag=null;
-    escapeAxis=0;zoom=false;tracing=false;release(e.pointerId);
+    if(stick.id===e.pointerId)resetStick();
+    if(drag?.id===e.pointerId){drag=null;zoom=false}
+    if(steeringId===e.pointerId){steeringId=null;escapeAxis=0}
+    if(penId===e.pointerId){penId=null;tracing=false}
+    release(e.pointerId);
   }
   document.addEventListener('pointerup',pointerUp);
   document.addEventListener('pointercancel',pointerUp);
+  pad.addEventListener('lostpointercapture',pointerUp);
+  if(mobile)window.addEventListener('resize',resetStick);
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     const k=e.code;
@@ -8526,13 +8772,19 @@ function boot407(){
   function hud(){
     if(page||rootMenu)return;
     const st=s.stage,free=['voice','camera','cabinet','bag','chain','survey','double','paper'].includes(st);
+    if(mobile){
+      if($('hud').dataset.stage!==st)$('hud').dataset.stage=st;
+      const movable=(free&&st!=='double'&&st!=='paper'&&!(st==='survey'&&s.who===3))||
+        ['hunt','seal','rescue','report'].includes(st);
+      if(pad.hidden===movable){resetStick();pad.hidden=!movable}
+    }
     const cast=free?PEOPLE.slice(1).map((name,j)=>{
       const i=j+1,col=['#da6961','#77b7e6','#ed9c53','#eacc61'][j];
       return btn('who-'+i,'<em>'+two(i)+'</em><span>'+name+'<small>'+(st==='survey'&&s.done.includes(i)?'已记录':SKILLS[i])+'</small></span>',i===s.who?'chosen':'','style="--person:'+col+'"');
     }).join(''):'';
     put('roster',cast);
-    put('pocket',(['survey','seal'].includes(st)?btn('board','线索本　B'):'')+(hasRules()&&st!=='hidden'&&st!=='chase'?'<span>黄符 × '+s.talisman+'</span>':'')+(canPhone()?btn('phone',icon('mobile'),'','aria-label="手机"'):'')+btn('pause',icon('pause'),'','aria-label="暂停"'));
-    let [heading,sub]=goals[st],guide='',focus='',watch='';
+    put('pocket',(['survey','seal'].includes(st)?btn('board',mobile?'线索本':'线索本　B'):'')+(hasRules()&&st!=='hidden'&&st!=='chase'?'<span>黄符 × '+s.talisman+'</span>':'')+(canPhone()?btn('phone',icon('mobile'),'','aria-label="手机"'):'')+btn('pause',icon('pause'),'','aria-label="暂停"'));
+    let [heading,sub]=goals[st],guide='',destination=null,focus='',watch='';
     let hint=key('WASD')+' 移动　左键拖动转向　右键近看<br>'+key('1–4')+' 换人　'+key('E')+' 互动　'+key('Tab')+' 手机';
     if(st==='paper'){
       const spec=ROUNDS[s.round];
@@ -8545,7 +8797,7 @@ function boot407(){
       }
     }else if(st==='double'){
       hint='';
-      focus=s.who===3?(s.saw?btn('who-1','切回乔乔',''):btn('inspect','按右键寻找同伴','')):btn('who-3','换到乐橙的视角','');
+      focus=s.who===3?(s.saw?btn('who-1','切回乔乔',''):btn('inspect',mobile?'近看同伴':'按右键寻找同伴','')):btn('who-3','换到乐橙的视角','');
     }else if(st==='sleeve'){hint='';focus=btn('interact',key('E')+' 放下袖子','')}
     else if(st==='hand'){hint='';sub=beat<1.62?'纸退尽了。':'她们三个，都在对面。'}
     else if(st==='hidden'){
@@ -8559,30 +8811,36 @@ function boot407(){
       const b=escort.blocked;
       heading='北窗　／　'+two(escort.lap+1);hint='';
       sub=!escort.t?'别让手指滑掉':escort.passed?'身后　／　有第三个人在喘气':(b===1?'右':'左')+'边　／　线绷紧了';
-      focus='<button data-steer="-1">A　左</button>'+holdBtn('grip',key('Space')+(prefs.toggle?' 牵手':' 按住牵手'),'')+'<button data-steer="1">D　右</button>';
+      focus='<button data-steer="-1">'+(mobile?'◀ 左':'A　左')+'</button>'+holdBtn('grip',key('Space')+(prefs.toggle?' 牵手':' 按住牵手'),'')+'<button data-steer="1">'+(mobile?'右 ▶':'D　右')+'</button>';
       watch='<div class="meter407"><i id="tail407"></i></div>';
       if(escort.lap===1&&escort.t>.19&&escort.t<1.97)watch+='<div class="echo407">你自己的声音　「走'+(b===1?'右':'左')+'边！快！」</div>';
     }else if(st==='seal'||st==='rescue'){
       hint=key('Shift')+' 奔跑　'+key('R')+' 贴符　'+key('F')+' 拉灯';
       const n=nearestBed();
-      if(n)focus='<span class="tag407">帘　'+two(n)+'</span>'+(st==='seal'?btn('seal','R　贴符',''):'')+btn('light','F　拉灯','');
+      if(n)focus='<span class="tag407">帘　'+two(n)+'</span>'+(st==='seal'?btn('seal',mobile?'贴符':'R　贴符',''):'')+btn('light',mobile?'拉灯':'F　拉灯','');
       watch='<div class="compass407"><span>北 窗</span>'+[2,3,1,4].map(i=>'<b class="'+(n===i?'on':'')+'">'+two(i)+'</b>').join('')+'<span>南 门</span><i id="player407"></i></div>';
       if(st==='rescue')watch+='<div class="meter407"><i id="tail407"></i></div>';
     }else{
       if(st==='survey'){
         sub='已记录 '+s.done.length+' / 4　·　'+(s.done.length===4?'把线索放回四张床':s.done.includes(s.who)?'还有人没说完':'当前　'+stTasks[s.who]);
-        if(s.done.includes(s.who))focus=btn('board','B　整理证据','');
+        if(s.done.includes(s.who))focus=btn('board',mobile?'整理证据':'B　整理证据','');
       }
       if(st==='hunt'){hint=key('Shift')+' 奔跑　点击方位标记可跑向窗帘';sub=beat<1.21?'南门外 · 第一步':beat<2.46?'门槛上 · 第二步':'背后 · 第三步'}
       for(const t of targetList()){
         if(!near(t)){
-          const angle=away(at(),t.point)-aim;
-          guide+=btn('go-'+t.id,'<span class="pointer" style="transform:rotate('+angle+'rad)">↑</span>'+t.label+'　'+dist(at(),t.point).toFixed(1)+' m','');
+          destination=t.point;
+          guide=btn('go-'+t.id,'<span class="pointer">↑</span>'+t.label+'　<span class="distance"></span>','');
         }else focus+=btn('go-'+t.id,key('E')+' '+t.tip,'');
       }
     }
     put('goal','<label>第一夜　／　'+hour()+'</label><strong>'+heading+'</strong><small>'+sub+'</small>');
-    put('guide',guide);put('focus',focus);put('hint',hint);put('watch',watch);
+    put('guide',guide);put('focus',focus);put('hint',mobile?'':hint);put('watch',watch);
+    if(destination){
+      const button=$('guide').firstChild;
+      button.firstChild.style.transform='rotate('+(away(at(),destination)-aim)+'rad)';
+      const m=dist(at(),destination).toFixed(1)+' m';
+      if(button.lastChild.textContent!==m)button.lastChild.textContent=m;
+    }
     if($('map'))drawRoute();
     if($('tail407'))$('tail407').style.width=100*clamp(st==='chase'?1-escort.gap/.58:st==='rescue'?1-peel:1-arc)+'%';
     if($('player407')){$('player407').style.left=(50+at()[0]*27)+'%';$('player407').style.top=(50+at()[1]*12)+'%'}
@@ -8684,10 +8942,24 @@ function boot407(){
       }
     }
   }
-  let previous=performance.now();
+  let previous=performance.now(),lastDraw=-Infinity;
+  if(mobile)document.addEventListener('visibilitychange',()=>{
+    previous=performance.now();dirtyFrame=true;
+    if(document.hidden&&!rootMenu&&!overlay)pause();
+  });
   function loop(now){
     let dt=Math.min(.25,(now-previous)/1000);previous=now;
     while(dt>0){const n=Math.min(1/60,dt);simulate(n);dt-=n}
+    if(mobile){
+      // Keep input and danger timers independent of the rendering cadence.
+      const idle=overlay||['phone','board','notes','form','rules','picture','brief'].includes(page);
+      const interval=idle?200:rootMenu?40:page==='talk'?32:16;
+      if(idle||rootMenu||page==='talk'){paceStart=frameCount=stableWindows=0}
+      if(!dirtyFrame&&(overlay||now-lastDraw<interval-.6)){requestAnimationFrame(loop);return}
+      lastDraw=now;
+      if(!idle&&!rootMenu&&page!=='talk')adaptResolution(now);
+    }
+    dirtyFrame=false;
     hud();
     $('vignette').className=rootMenu?'':s.stage==='hidden'?'hiding':danger()?'danger':s.stage==='double'?'spirit':'';
     stageFrame();requestAnimationFrame(loop);
